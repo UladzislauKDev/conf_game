@@ -1,0 +1,171 @@
+.game-page {
+  flex: 1;
+  min-height: 100svh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 40px;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.game-header h1 {
+  color: #fff;
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.stats {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+}
+
+.stats strong {
+  color: #ffd700;
+  font-size: 18px;
+}
+
+.controls {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.show-btn {
+  padding: 12px 28px;
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, opacity 0.2s;
+}
+
+.show-btn:hover:not(:disabled) {
+  background: #c73652;
+}
+
+.show-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.show-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.reset-btn {
+  padding: 12px 28px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.reset-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.reset-btn:active {
+  transform: scale(0.97);
+}
+
+/* Grid */
+.grid-wrapper {
+  display: grid;
+  grid-template-columns: 28px repeat(10, 1fr);
+  gap: 4px;
+  width: min(554px, 95vw);
+}
+
+.coord-corner {
+  /* empty top-left cell */
+}
+
+.coord-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: clamp(10px, 2vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  user-select: none;
+}
+
+.coord-col {
+  height: 22px;
+}
+
+.coord-row {
+  /* stretches to match cell height via grid */
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 8px;
+  font-size: clamp(16px, 3.5vw, 26px);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hidden (not yet clicked) */
+.cell.hidden {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cell.hidden:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.06);
+}
+
+/* Revealed empty */
+.cell.empty.revealed {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: default;
+}
+
+/* Revealed gift */
+.cell.gift.revealed {
+  background: rgba(255, 215, 0, 0.2);
+  border: 1px solid rgba(255, 215, 0, 0.5);
+  cursor: default;
+  animation: pop 0.35s ease;
+}
+
+/* Flashing gift (preview mode) */
+.cell.flashing {
+  background: rgba(255, 215, 0, 0.25);
+  border: 1px solid rgba(255, 215, 0, 0.6);
+  animation: pulse 0.6s infinite alternate;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.6); opacity: 0.5; }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 4px rgba(255, 215, 0, 0.3); }
+  to   { box-shadow: 0 0 14px rgba(255, 215, 0, 0.8); }
+}
